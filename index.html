@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>lavander coffee — кото-кафе</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#top" class="brand-logo">lavander coffee</a>
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="searchToggleBtn" aria-label="Пошук">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </button>
+      <button type="button" class="icon-btn" id="cartToggleBtn" aria-label="Кошик">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="search-drawer" id="searchDrawer">
+    <div class="search-drawer-inner">
+      <form class="search-form" id="searchForm">
+        <input type="text" id="searchInput" class="search-input" placeholder="Пошук кави, десерту або котика та натисніть Enter...">
+        <button type="submit" class="search-submit-btn">Знайти</button>
+        <button type="button" class="search-close-btn" id="searchCloseBtn" aria-label="Закрити пошук">✕</button>
+      </form>
+      <div class="search-results-area" id="searchResultsArea"></div>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-content">
+    <p class="hero-eyebrow">ВІТАЄМО</p>
+    <h1 class="hero-title">Найкраща кава</h1>
+    <p class="hero-subtitle">виготовлена з любов'ю,<br>обжарена з якістю</p>
+    <button type="button" class="hero-btn" id="orderNowHeroBtn">замовити зараз</button>
+  </div>
+</section>
+
+<nav class="category-bar" aria-label="Категорії меню">
+  <div class="category-bar-inner">
+    <button type="button" class="category-tab active" data-category="hot-coffee">Гаряча<br>кава</button>
+    <button type="button" class="category-tab" data-category="cold-coffee">Холодна<br>кава</button>
+    <button type="button" class="category-tab" data-category="desserts">Десерти</button>
+    <button type="button" class="category-tab" data-category="cats">Котики</button>
+  </div>
+</nav>
+
+<main class="catalog-section" id="catalogSection">
+  <div class="catalog-container">
+    <h2 class="section-heading" id="mainHeading">АСОРТИМЕНТ</h2>
+    <div class="carousel-wrapper">
+      <button type="button" class="carousel-arrow prev" id="mainPrevBtn" aria-label="Попередні позиції">←</button>
+      <div class="cards-track" id="mainTrack"></div>
+      <button type="button" class="carousel-arrow next" id="mainNextBtn" aria-label="Наступні позиції">→</button>
+    </div>
+
+    <h2 class="section-heading secondary-heading" id="secondaryHeading">OUR SPECIAL DESSERT</h2>
+    <div class="carousel-wrapper">
+      <button type="button" class="carousel-arrow prev" id="secPrevBtn" aria-label="Попередні спеціальні позиції">←</button>
+      <div class="cards-track" id="secTrack"></div>
+      <button type="button" class="carousel-arrow next" id="secNextBtn" aria-label="Наступні спеціальні позиції">→</button>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">lavander coffee</div>
+    <div class="footer-col">
+      <h3>PRIVACY</h3>
+      <p>Terms of use</p>
+      <p>Privacy policy</p>
+      <p>Cookies</p>
+    </div>
+    <div class="footer-col">
+      <h3>SERVICES</h3>
+      <p>Shop</p>
+      <p>Order ahead</p>
+      <p>Menu</p>
+    </div>
+    <div class="footer-col">
+      <h3>ABOUT US</h3>
+      <p>Find a location</p>
+      <p>About us</p>
+      <p>Our story</p>
+    </div>
+    <div class="footer-col">
+      <h3>INFOTNATION</h3>
+      <p>Plans &amp; pricing</p>
+      <p>Sell your prodcts</p>
+      <p>Jobs</p>
+    </div>
+    <div class="footer-col">
+      <h3>SOCIAL MEDIA</h3>
+      <div class="footer-social-icons" aria-hidden="true">
+        <span>♪</span>
+        <span>◎</span>
+        <span>f</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="detailModalBackdrop">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button type="button" class="modal-close" id="detailModalClose" aria-label="Закрити вікно">✕</button>
+    <div class="modal-body" id="detailModalBody"></div>
+  </div>
+</div>
+
+<div class="cart-backdrop" id="cartBackdrop"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Кошик замовлень">
+  <div class="cart-header">
+    <h2>Ваше замовлення</h2>
+    <button type="button" class="cart-close-btn" id="cartCloseBtn" aria-label="Закрити кошик">✕</button>
+  </div>
+  <div class="cart-items" id="cartItemsContainer"></div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span>Разом до сплати:</span>
+      <span id="cartTotalAmount">0 грн</span>
+    </div>
+    <button type="button" class="checkout-btn" id="checkoutBtn">Оплатити</button>
+    <p class="checkout-message" id="checkoutMessage"></p>
+  </div>
+</aside>
+
+<script src="script.js"></script>
+</body>
+</html>
